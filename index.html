@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ahmed XM Blockchain Estate — Luxury Residences on the Chain</title>
+<meta name="description" content="Ahmed XM Blockchain Estate — 10 bespoke crypto-themed residences blending Web3 innovation with luxury living. Bitcoin Villa, Ethereum Residence, Solana Court and more." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;600;700&family=Roboto+Slab:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0a0a0c;
+    --bg-2:#101014;
+    --ink:#f4f1ea;
+    --ink-dim:#9a968d;
+    --line:rgba(244,241,234,0.08);
+    --gold:#c9a96a;
+    --gold-2:#e8d5a8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Roboto',sans-serif;
+    font-weight:300;
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--gold);color:#000}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  /* NAV */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 48px;
+    backdrop-filter:blur(14px);
+    background:rgba(10,10,12,0.55);
+    border-bottom:1px solid var(--line);
+    transition:all .4s ease;
+  }
+  .brand{display:flex;align-items:center;gap:12px;font-family:'Poppins',sans-serif;font-weight:400;letter-spacing:.5px;font-size:18px}
+  .brand-mark{
+    width:32px;height:32px;border-radius:50%;
+    background:conic-gradient(from 210deg, var(--gold), #8b6f3d, var(--gold-2), var(--gold));
+    box-shadow:0 0 24px rgba(201,169,106,.35);
+    position:relative;
+  }
+  .brand-mark::after{content:"";position:absolute;inset:4px;background:var(--bg);border-radius:50%}
+  .brand-mark::before{content:"⬢";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:14px;z-index:1}
+  .nav-links{display:flex;gap:36px;align-items:center}
+  .nav-links a{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-dim);transition:color .3s}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{
+    padding:10px 22px;border:1px solid var(--gold);
+    color:var(--gold);border-radius:40px;font-size:12px;letter-spacing:1.5px;
+    text-transform:uppercase;transition:all .3s;
+  }
+  .nav-cta:hover{background:var(--gold);color:#000}
+
+  /* HERO */
+  .hero{
+    position:relative;min-height:100vh;
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(201,169,106,.12), transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(80,40,150,.2), transparent 55%),
+      var(--bg);
+  }
+  /* Animated blockchain grid background (placeholder for Seedance video) */
+  .hero-bg{
+    position:absolute;inset:0;z-index:0;
+    background-image:
+      linear-gradient(rgba(201,169,106,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,169,106,.06) 1px, transparent 1px);
+    background-size:60px 60px;
+    mask-image:radial-gradient(ellipse at center, black 40%, transparent 75%);
+    animation:grid-drift 30s linear infinite;
+  }
+  @keyframes grid-drift{
+    0%{background-position:0 0, 0 0}
+    100%{background-position:60px 60px, 60px 60px}
+  }
+  .hero-orbs{position:absolute;inset:0;z-index:0;overflow:hidden}
+  .orb{
+    position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;
+    animation:float 16s ease-in-out infinite;
+  }
+  .orb.o1{width:420px;height:420px;background:#f7931a;top:-10%;left:-8%;animation-delay:0s}
+  .orb.o2{width:360px;height:360px;background:#627eea;bottom:-12%;right:-8%;animation-delay:-4s}
+  .orb.o3{width:280px;height:280px;background:#9945ff;top:35%;right:12%;animation-delay:-8s;opacity:.35}
+  @keyframes float{
+    0%,100%{transform:translate(0,0) scale(1)}
+    50%{transform:translate(30px,-40px) scale(1.1)}
+  }
+
+  .hero-inner{
+    position:relative;z-index:2;text-align:center;
+    padding:0 24px;max-width:1100px;
+  }
+  .hero-tag{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:8px 18px;border:1px solid var(--line);
+    border-radius:40px;background:rgba(255,255,255,.03);
+    font-size:11px;letter-spacing:2.5px;text-transform:uppercase;
+    color:var(--gold);margin-bottom:32px;
+  }
+  .hero-tag .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.4}}
+  .hero h1{
+    font-family:'Roboto Slab',serif;
+    font-weight:300;font-size:clamp(48px, 9vw, 132px);
+    line-height:.95;letter-spacing:-.02em;
+    margin-bottom:32px;
+  }
+  .hero h1 em{
+    font-style:italic;font-weight:400;
+    background:linear-gradient(135deg, var(--gold-2), var(--gold));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero-sub{
+    max-width:620px;margin:0 auto 40px;
+    color:var(--ink-dim);font-size:17px;font-weight:300;line-height:1.7;
+  }
+  .hero-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    padding:16px 32px;border-radius:50px;font-size:13px;
+    letter-spacing:1.5px;text-transform:uppercase;font-weight:500;
+    transition:all .3s cubic-bezier(.2,.8,.2,1);cursor:pointer;border:none;
+    display:inline-flex;align-items:center;gap:10px;
+  }
+  .btn-primary{background:var(--gold);color:#000}
+  .btn-primary:hover{background:var(--gold-2);transform:translateY(-2px);box-shadow:0 20px 40px -15px rgba(201,169,106,.5)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+  .hero-scroll{
+    position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+    color:var(--ink-dim);font-size:11px;letter-spacing:3px;text-transform:uppercase;
+    display:flex;flex-direction:column;align-items:center;gap:14px;z-index:2;
+  }
+  .hero-scroll .line{width:1px;height:40px;background:linear-gradient(to bottom, var(--ink-dim), transparent);animation:drop 2s ease-in-out infinite}
+  @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* MARQUEE */
+  .marquee{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:24px 0;overflow:hidden;white-space:nowrap;
+    background:var(--bg-2);
+  }
+  .marquee-track{display:inline-flex;gap:60px;animation:scroll 40s linear infinite}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  .marquee span{
+    font-family:'Poppins',sans-serif;font-size:22px;color:var(--ink-dim);
+    display:inline-flex;align-items:center;gap:60px;
+  }
+  .marquee .dot-sep{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+  /* SECTIONS */
+  section{padding:140px 48px;position:relative}
+  .container{max-width:1320px;margin:0 auto}
+  .eyebrow{
+    display:inline-block;font-size:11px;letter-spacing:3px;text-transform:uppercase;
+    color:var(--gold);margin-bottom:20px;font-weight:500;
+  }
+  h2{
+    font-family:'Poppins',sans-serif;font-weight:300;
+    font-size:clamp(36px, 5vw, 72px);line-height:1;letter-spacing:-.02em;
+    margin-bottom:28px;
+  }
+  h2 em{font-style:italic;color:var(--gold)}
+  .lede{max-width:620px;color:var(--ink-dim);font-size:18px;line-height:1.7}
+
+  /* VISION */
+  .vision{background:var(--bg-2)}
+  .vision-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  .vision-stats{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:48px}
+  .stat .num{
+    font-family:'Roboto Slab',serif;font-size:56px;font-weight:300;
+    color:var(--gold);line-height:1;margin-bottom:8px;
+  }
+  .stat .label{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-dim)}
+  .vision-visual{
+    aspect-ratio:4/5;border-radius:4px;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(247,147,26,.3), transparent 50%),
+      radial-gradient(circle at 70% 80%, rgba(98,126,234,.3), transparent 50%),
+      linear-gradient(135deg, #1a1a22, #0a0a0c);
+    position:relative;overflow:hidden;border:1px solid var(--line);
+  }
+  .vision-visual::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(201,169,106,.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,169,106,.1) 1px, transparent 1px);
+    background-size:40px 40px;
+    animation:grid-drift 20s linear infinite;
+  }
+  .vision-visual::after{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 50% 50%, transparent 30%, rgba(10,10,12,.9) 80%);
+  }
+  .hex{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:40%;aspect-ratio:1;z-index:1;
+    background:conic-gradient(from 30deg, var(--gold), transparent 60%, var(--gold));
+    clip-path:polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    opacity:.3;animation:spin 20s linear infinite;
+  }
+  @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+  /* VIDEO */
+  .video{background:var(--bg-2)}
+  .video-wrapper{
+    max-width:800px;margin:40px auto 0;
+    border-radius:12px;overflow:hidden;
+    border:1px solid var(--line);
+    box-shadow:0 20px 40px rgba(0,0,0,.3);
+  }
+  .video-wrapper video{
+    width:100%;height:auto;display:block;
+  }
+
+  /* UNITS */
+  .units-header{display:flex;justify-content:space-between;align-items:end;margin-bottom:80px;gap:40px;flex-wrap:wrap}
+  .units-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+  }
+  .unit{
+    position:relative;padding:40px 32px;border-radius:8px;
+    background:var(--bg-2);border:1px solid var(--line);
+    transition:all .5s cubic-bezier(.2,.8,.2,1);
+    overflow:hidden;min-height:420px;display:flex;flex-direction:column;justify-content:space-between;
+    cursor:pointer;
+  }
+  .unit::before{
+    content:"";position:absolute;inset:0;z-index:0;
+    background:var(--unit-color, linear-gradient(135deg, #222, #111));
+    opacity:.08;transition:opacity .5s;
+  }
+  .unit:hover{transform:translateY(-6px);border-color:var(--gold)}
+  .unit:hover::before{opacity:.18}
+  .unit-inner{position:relative;z-index:1;display:flex;flex-direction:column;height:100%}
+  .unit-top{display:flex;justify-content:space-between;align-items:start;margin-bottom:32px}
+  .unit-icon{
+    width:56px;height:56px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.04);border:1px solid var(--line);
+    font-family:'JetBrains Mono',monospace;font-weight:500;font-size:18px;
+    color:var(--unit-color-solid, var(--gold));
+  }
+  .unit-num{
+    font-family:'JetBrains Mono',monospace;font-size:12px;
+    color:var(--ink-dim);letter-spacing:2px;
+  }
+  .unit-name{font-family:'Poppins',sans-serif;font-size:30px;font-weight:300;line-height:1.05;margin-bottom:10px}
+  .unit-ticker{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--unit-color-solid, var(--gold));letter-spacing:2px;margin-bottom:18px}
+  .unit-desc{color:var(--ink-dim);font-size:14px;line-height:1.65;flex-grow:1;margin-bottom:24px}
+  .unit-meta{display:flex;gap:20px;padding-top:20px;border-top:1px solid var(--line);font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+  .unit-meta span{color:var(--ink-dim)}
+  .unit-meta strong{color:var(--ink);font-weight:500}
+  .unit-arrow{
+    position:absolute;top:32px;right:32px;
+    width:36px;height:36px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--line);color:var(--ink-dim);
+    transition:all .3s;font-size:14px;
+  }
+  .unit:hover .unit-arrow{background:var(--gold);color:#000;border-color:var(--gold)}
+
+  /* Unit color themes */
+  .unit[data-crypto="btc"]{--unit-color:radial-gradient(circle at top right, #f7931a, transparent 60%);--unit-color-solid:#f7931a}
+  .unit[data-crypto="eth"]{--unit-color:radial-gradient(circle at top right, #627eea, transparent 60%);--unit-color-solid:#8ca0f0}
+  .unit[data-crypto="sol"]{--unit-color:radial-gradient(circle at top right, #9945ff, transparent 60%);--unit-color-solid:#b57fff}
+  .unit[data-crypto="bnb"]{--unit-color:radial-gradient(circle at top right, #f3ba2f, transparent 60%);--unit-color-solid:#f3ba2f}
+  .unit[data-crypto="xrp"]{--unit-color:radial-gradient(circle at top right, #23292f, transparent 60%);--unit-color-solid:#dcdcdc}
+  .unit[data-crypto="ada"]{--unit-color:radial-gradient(circle at top right, #0033ad, transparent 60%);--unit-color-solid:#4d7bd7}
+  .unit[data-crypto="doge"]{--unit-color:radial-gradient(circle at top right, #c2a633, transparent 60%);--unit-color-solid:#e0c857}
+  .unit[data-crypto="ltc"]{--unit-color:radial-gradient(circle at top right, #345d9d, transparent 60%);--unit-color-solid:#6b90d1}
+  .unit[data-crypto="link"]{--unit-color:radial-gradient(circle at top right, #2a5ada, transparent 60%);--unit-color-solid:#5a8af5}
+  .unit[data-crypto="matic"]{--unit-color:radial-gradient(circle at top right, #8247e5, transparent 60%);--unit-color-solid:#a878ff}
+
+  /* PROCESS */
+  .process{background:var(--bg-2)}
+  .process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:80px}
+  .step{padding:32px 24px;border-left:1px solid var(--line);transition:all .3s}
+  .step:hover{border-left-color:var(--gold)}
+  .step-num{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--gold);letter-spacing:2px;margin-bottom:20px}
+  .step-title{font-family:'Poppins',sans-serif;font-size:22px;font-weight:400;margin-bottom:12px}
+  .step-desc{color:var(--ink-dim);font-size:14px;line-height:1.6}
+
+  /* INVEST */
+  .invest-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:center}
+  .invest-card{
+    padding:48px;border-radius:8px;
+    background:linear-gradient(135deg, rgba(201,169,106,.08), rgba(201,169,106,.02));
+    border:1px solid rgba(201,169,106,.2);
+  }
+  .pay-list{display:flex;flex-direction:column;gap:16px;margin-top:32px}
+  .pay{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px 22px;background:rgba(0,0,0,.3);border-radius:6px;
+    border:1px solid var(--line);
+  }
+  .pay-l{display:flex;align-items:center;gap:14px}
+  .pay-ico{
+    width:38px;height:38px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'JetBrains Mono',monospace;font-weight:600;font-size:13px;
+  }
+  .pay-ico.btc{background:rgba(247,147,26,.15);color:#f7931a}
+  .pay-ico.eth{background:rgba(98,126,234,.15);color:#8ca0f0}
+  .pay-ico.usdt{background:rgba(38,161,123,.15);color:#34d399}
+  .pay-ico.fiat{background:rgba(244,241,234,.08);color:var(--ink)}
+  .pay-name{font-size:14px;font-weight:500}
+  .pay-sub{font-size:12px;color:var(--ink-dim)}
+  .pay-r{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-dim)}
+
+  /* FEATURES */
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:80px;border:1px solid var(--line)}
+  .feat{background:var(--bg);padding:48px 32px}
+  .feat-ico{width:44px;height:44px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);margin-bottom:24px;font-size:18px}
+  .feat-title{font-family:'Fraunces',serif;font-size:22px;font-weight:400;margin-bottom:10px}
+  .feat-desc{color:var(--ink-dim);font-size:14px;line-height:1.6}
+
+  /* QUOTE */
+  .quote{text-align:center;padding:180px 48px;background:var(--bg-2)}
+  .quote-text{
+    font-family:'Fraunces',serif;font-weight:300;font-style:italic;
+    font-size:clamp(28px, 4vw, 48px);line-height:1.3;max-width:900px;margin:0 auto 32px;
+    letter-spacing:-.01em;
+  }
+  .quote-text em{color:var(--gold);font-style:normal}
+  .quote-auth{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--ink-dim)}
+
+  /* CTA */
+  .cta{
+    text-align:center;padding:160px 48px;
+    background:
+      radial-gradient(ellipse at center, rgba(201,169,106,.12), transparent 70%),
+      var(--bg);
+  }
+  .cta h2{max-width:900px;margin:0 auto 32px}
+  .cta-form{
+    max-width:540px;margin:40px auto 0;display:flex;gap:12px;
+    background:var(--bg-2);border:1px solid var(--line);border-radius:60px;padding:6px;
+  }
+  .cta-form input{
+    flex:1;background:transparent;border:none;outline:none;
+    padding:14px 22px;color:var(--ink);font-size:14px;font-family:inherit;
+  }
+  .cta-form input::placeholder{color:var(--ink-dim)}
+  .cta-form .btn{padding:14px 28px}
+
+  /* FOOTER */
+  footer{padding:80px 48px 40px;border-top:1px solid var(--line);background:var(--bg-2)}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px}
+  .foot-col h4{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:24px;color:var(--gold);font-weight:500}
+  .foot-col a, .foot-col p{display:block;color:var(--ink-dim);font-size:14px;margin-bottom:10px;line-height:1.6;transition:color .3s}
+  .foot-col a:hover{color:var(--gold)}
+  .foot-brand p{max-width:360px}
+  .foot-bottom{padding-top:32px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;font-size:12px;color:var(--ink-dim);letter-spacing:1px}
+
+  /* Reveal animation */
+  .reveal{opacity:0;transform:translateY(30px);transition:all 1s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:translateY(0)}
+
+  /* Responsive */
+  @media (max-width:1024px){
+    .vision-grid,.invest-grid{grid-template-columns:1fr;gap:60px}
+    .units-grid{grid-template-columns:repeat(2,1fr)}
+    .process-steps{grid-template-columns:repeat(2,1fr)}
+    .feat-grid{grid-template-columns:repeat(2,1fr)}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:40px}
+  }
+  @media (max-width:640px){
+    .nav{padding:18px 24px}
+    .nav-links{display:none}
+    section{padding:90px 24px}
+    .quote,.cta,footer{padding-left:24px;padding-right:24px}
+    .units-grid,.process-steps,.feat-grid,.vision-stats{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}
+    .cta-form{flex-direction:column;border-radius:20px;padding:12px}
+    .cta-form input{text-align:center}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="brand">
+    <div class="brand-mark"></div>
+    <span>Ahmed XM <em style="font-style:italic;color:var(--gold)">Blockchain Estate</em></span>
+  </div>
+  <div class="nav-links">
+    <a href="#vision">Vision</a>
+    <a href="#residences">Residences</a>
+    <a href="#invest">Invest</a>
+    <a href="#process">Process</a>
+  </div>
+  <a href="#contact" class="nav-cta">Reserve a Unit</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-orbs">
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+  </div>
+  <!-- NOTE: drop your Seedance luxury loop video here and it will auto-fill this hero -->
+  <!-- <video autoplay muted loop playsinline class="hero-video"><source src="hero-loop.mp4" type="video/mp4" /></video> -->
+  <div class="hero-inner">
+    <div class="hero-tag"><span class="dot"></span>Web3 Real Estate · Ten Bespoke Residences</div>
+    <h1>The home where <em>the chain</em><br/>meets the horizon.</h1>
+    <p class="hero-sub">Ahmed XM Blockchain Estate is a limited collection of ten architect-led residences — each one named, styled, and secured in tribute to a blockchain that changed the world.</p>
+    <div class="hero-ctas">
+      <a href="#residences" class="btn btn-primary">Explore the Ten Residences →</a>
+      <a href="#invest" class="btn btn-ghost">Investment Deck</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><span>Scroll</span><span class="line"></span></div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Bitcoin Villa<span class="dot-sep"></span>Ethereum Residence<span class="dot-sep"></span>Solana Court<span class="dot-sep"></span>BNB Lodge<span class="dot-sep"></span>XRP Manor<span class="dot-sep"></span>Cardano House<span class="dot-sep"></span>Dogecoin Terrace<span class="dot-sep"></span>Litecoin Home<span class="dot-sep"></span>Chainlink Apartments<span class="dot-sep"></span>Polygon Heights<span class="dot-sep"></span></span>
+    <span>Bitcoin Villa<span class="dot-sep"></span>Ethereum Residence<span class="dot-sep"></span>Solana Court<span class="dot-sep"></span>BNB Lodge<span class="dot-sep"></span>XRP Manor<span class="dot-sep"></span>Cardano House<span class="dot-sep"></span>Dogecoin Terrace<span class="dot-sep"></span>Litecoin Home<span class="dot-sep"></span>Chainlink Apartments<span class="dot-sep"></span>Polygon Heights<span class="dot-sep"></span></span>
+  </div>
+</div>
+
+<!-- VISION -->
+<section id="vision" class="vision">
+  <div class="container">
+    <div class="vision-grid">
+      <div class="reveal">
+        <span class="eyebrow">· The Vision</span>
+        <h2>Ten <em>chains.</em><br/>Ten residences.<br/>One estate.</h2>
+        <p class="lede">Most luxury developments borrow from the past. Blockchain Estate borrows from the future. Each residence is a physical homage to the protocol it's named after — its pace, its palette, its philosophy — built for owners who measure value in conviction as well as coin.</p>
+        <div class="vision-stats">
+          <div class="stat"><div class="num">10</div><div class="label">Signature Residences</div></div>
+          <div class="stat"><div class="num">1:1</div><div class="label">Crypto-Named Units</div></div>
+          <div class="stat"><div class="num">24/7</div><div class="label">Concierge &amp; Security</div></div>
+          <div class="stat"><div class="num">100%</div><div class="label">Crypto-Payable</div></div>
+        </div>
+      </div>
+      <div class="vision-visual reveal">
+        <div class="hex"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section id="video" class="video">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">· Introduction</span>
+      <h2>Watch Our <em>Story</em></h2>
+      <p class="lede">Discover the vision behind XM Blockchain Estate in this exclusive introduction video.</p>
+      <div class="video-wrapper">
+        <video controls preload="metadata">
+          <source src="The first of many.XM Real Estate & Properties.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNITS -->
+<section id="residences">
+  <div class="container">
+    <div class="units-header">
+      <div class="reveal">
+        <span class="eyebrow">· The Residences</span>
+        <h2>Ten homes, each<br/>minted for <em>one chain.</em></h2>
+      </div>
+      <p class="lede reveal">From the flagship Bitcoin Villa to the high-speed elegance of Solana Court, every residence is a hand-picked statement. Hover any card to step inside.</p>
+    </div>
+
+    <div class="units-grid">
+      <article class="unit reveal" data-crypto="btc">
+        <div class="unit-inner">
+          <div class="unit-top">
+            <div class="unit-icon">₿</div>
+            <div class="unit-num">01 / 10</div>
+          </div>
+          <div>
+            <div class="unit-name">Bitcoin Villa</div>
+            <div class="unit-ticker">BTC · The Flagship</div>
+            <p class="unit-desc">Six bedrooms of sovereign-grade luxury. Cold-storage vault room, gold-leaf finishes, and panoramic skyline views — the original, the rarest, the benchmark of the estate.</p>
+          </div>
+          <div class="unit-meta">
+            <span>Area · <strong>720 m²</strong></span>
+            <span>Beds · <strong>6</strong></span>
+            <span>From · <strong>12 BTC</strong></span>
+          </div>
+        </div>
+        <div class="unit-arrow">↗</div>
+      </article>
+
+      <article class="unit reveal" data-crypto="eth">
+        <div class="unit-inner">
+          <div class="unit-top">
+            <div class="unit-icon">Ξ</div>
+            <div class="unit-num">02 / 10</div>
+          </div>
+          <div>
+            <div class="unit-name">Ethereum Residence</div>
+            <div class="unit-ticker">ETH · The Programmable Home</div>
+            <p class="unit-desc">Smart-contract living. Fully automated lighting, climate, and access — a modular, programmable home for the builder and the visionary.</p>
+          </div>
+          <div class="unit-meta">
+            <span>Area · <strong>540 m²</strong></span>
+            <span>Beds · <strong>5</strong></span>
+            <span>From · <strong>180 ETH</strong></span>
+          </div>
+        </div>
+        <div class="unit-arrow">↗</div>
+      </article>
+
+      <article class="unit reveal" data-crypto="sol">
+        <div class="unit-inner">
+          <div class="unit-top">
+            <div class="unit-icon">◎</div>
+            <div class="unit-num">03 / 10</div>
+          </div>
+          <div>
+            <div class="unit-name">Solana Court</div>
+            <div class="unit-ticker">SOL · Speed in Architecture</div>
+            <p class="unit-desc">Clean lines, fast living. An atrium home with fiber-lit interiors and a velocity-inspired silhouette — for owners who value momentum.</p>
+          </div>
+          <div class="unit-meta">
+            <span>Area · <strong>480 m²</strong></span>
+            <span>Beds · <strong>4</strong></span>
+            <span>From · <strong>4,200 SOL</strong></span>
+          </div>
+        </div>
+        <div class="unit-arrow">↗</div>
+      </article>
+
+      <article class="unit reveal" data-crypto="bnb">
+        <div class="unit-inner">
+          <div class="unit-top">
+            <div class="unit-icon">◈</div>
+            <div class="unit-num">04 / 10</div>
+          </div>
+          <div>
+            <div class="unit-name">BNB Lodge</div>
+            <div class="unit-ticker">BNB · The Ecosystem Estate</div>
+            <p class="unit-desc">A gold-toned, grand-entrance lodge with connected guest wings — designed for the host, the networker, the ecosystem-builder.</p>
+          </div>
+          <div class="unit-meta">
+            <span>Area · <strong>510 m²</strong></span>
+            <span>Beds · <strong>5</strong></span>
+            <span>From · <strong>1,100 BNB</strong></span>
+          </div>
+        </div>
+        <div class="unit-arrow">↗</div>
+      </article>
+
+      <article class="unit reveal" data-crypto="xrp">
+        <div class="unit-inner">
+          <div class="unit-top">
+            <div class="unit-icon">✕</div>
+            <div class="unit-num">05 / 10</div>
+          </div>
+          <div>
+            <div class="unit-name">XRP Manor</div>
+            <div class="unit-ticker">XRP · Cross-Border Elegance</div>
+            <p class="unit-desc">An understated, international-grade manor with dual private entrances and an in-home settlement suite. Quiet power, moved at speed.</p>
+          </div>
+          <div class="unit-meta">
+            <span>Area · <strong>490 m²</strong></span>
+            <span>Beds · <strong>4</strong></span>
+            <span>From · <strong>250,000 XRP</strong></span>
+          </div>
+        </div>
+        <div class="unit-arrow">↗</div>
+      </article>
+
+      <article class="unit reveal" data-crypto="ada">
+        <div class="unit-inner">
+          <div class="unit-top">
+            <div class="unit-icon">₳</div>
+            <div class="unit-num">06 / 10</div>
+          </div>
+          <div>
+            <div class="unit-name">Cardano House</div>
+            <div class="unit-ticker">ADA · Research-Grade Living</div>
+            <p class="unit-desc">A peer-reviewed home. Passive-house certified, science-led materials, and a library wing for the academic collector.</p>
+          </div>
+          <div class="unit-meta">
+            <span>Area · <strong>460 m²</strong></span>
+            <span>Beds · <strong>4</strong></span>
+            <span>From · <strong>320,000 ADA</strong></span>
+          </div>
+        </div>
+        <div class="unit-arrow">↗</div>
+      </article>
+
+      <article class="unit reveal" data-crypto="doge">
+        <div class="unit-inner">
+          <div class="unit-top">
+            <div class="unit-icon">Ð</div>
+            <div class="unit-num">07 / 10</div>
+          </div>
+          <div>
+            <div class="unit-name">Dogecoin Terrace</div>
+            <div class="unit-ticker">DOGE · The Community Home</div>
+            <p class="unit-desc">Warm timbers, wide terraces, and a rooftop garden made for gathering. Joyful architecture for the meme-to-memoir generation.</p>
+          </div>
+          <div class="unit-meta">
+            <span>Area · <strong>380 m²</strong></span>
+            <span>Beds · <strong>3</strong></span>
+            <span>From · <strong>2.1M DOGE</strong></span>
+          </div>
+        </div>
+        <div class="unit-arrow">↗</div>
+      </article>
+
+      <article class="unit reveal" data-crypto="ltc">
+        <div class="unit-inner">
+          <div class="unit-top">
+            <div class="unit-icon">Ł</div>
+            <div class="unit-num">08 / 10</div>
+          </div>
+          <div>
+            <div class="unit-name">Litecoin Home</div>
+            <div class="unit-ticker">LTC · Silver Standard</div>
+            <p class="unit-desc">A refined, silver-palette home — faster to move in, lighter on the land, built on the same rock as the flagship.</p>
+          </div>
+          <div class="unit-meta">
+            <span>Area · <strong>360 m²</strong></span>
+            <span>Beds · <strong>3</strong></span>
+            <span>From · <strong>3,200 LTC</strong></span>
+          </div>
+        </div>
+        <div class="unit-arrow">↗</div>
+      </article>
+
+      <article class="unit reveal" data-crypto="link">
+        <div class="unit-inner">
+          <div class="unit-top">
+            <div class="unit-icon">⛓</div>
+            <div class="unit-num">09 / 10</div>
+          </div>
+          <div>
+            <div class="unit-name">Chainlink Apartments</div>
+            <div class="unit-ticker">LINK · The Connected Collection</div>
+            <p class="unit-desc">A boutique apartment pairing — two interconnected residences sharing a private sky-lounge. Built for partners, founders, and families.</p>
+          </div>
+          <div class="unit-meta">
+            <span>Area · <strong>2 × 260 m²</strong></span>
+            <span>Beds · <strong>4</strong></span>
+            <span>From · <strong>9,500 LINK</strong></span>
+          </div>
+        </div>
+        <div class="unit-arrow">↗</div>
+      </article>
+
+      <article class="unit reveal" data-crypto="matic">
+        <div class="unit-inner">
+          <div class="unit-top">
+            <div class="unit-icon">◆</div>
+            <div class="unit-num">10 / 10</div>
+          </div>
+          <div>
+            <div class="unit-name">Polygon Heights</div>
+            <div class="unit-ticker">MATIC / POL · Elevated Living</div>
+            <p class="unit-desc">The estate's penthouse. Multi-level, low-fee of gravity — floor-to-ceiling glass, a private rooftop pool, and the highest views on the estate.</p>
+          </div>
+          <div class="unit-meta">
+            <span>Area · <strong>620 m²</strong></span>
+            <span>Beds · <strong>5</strong></span>
+            <span>From · <strong>250,000 POL</strong></span>
+          </div>
+        </div>
+        <div class="unit-arrow">↗</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="process">
+  <div class="container">
+    <div class="units-header">
+      <div class="reveal">
+        <span class="eyebrow">· Path to Ownership</span>
+        <h2>From wallet<br/>to <em>welcome home.</em></h2>
+      </div>
+      <p class="lede reveal">A transparent four-step ownership journey — fully on-chain optional, fully off-chain compliant.</p>
+    </div>
+
+    <div class="process-steps">
+      <div class="step reveal"><div class="step-num">01 —</div><div class="step-title">Reserve</div><p class="step-desc">Select a residence and place a refundable reserve in BTC, ETH, USDT, or fiat.</p></div>
+      <div class="step reveal"><div class="step-num">02 —</div><div class="step-title">Verify</div><p class="step-desc">Complete KYC with our concierge team. All compliance handled white-glove.</p></div>
+      <div class="step reveal"><div class="step-num">03 —</div><div class="step-title">Settle</div><p class="step-desc">Settle on-chain via multi-sig escrow or via traditional bank wire. Your choice.</p></div>
+      <div class="step reveal"><div class="step-num">04 —</div><div class="step-title">Move In</div><p class="step-desc">Receive keys, a physical deed, and a commemorative on-chain title NFT.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- INVEST -->
+<section id="invest">
+  <div class="container">
+    <div class="invest-grid">
+      <div class="reveal">
+        <span class="eyebrow">· Investment</span>
+        <h2>A rare ten-unit<br/>release. Priced in<br/><em>conviction.</em></h2>
+        <p class="lede">Early reservation-holders receive founder pricing, first choice of residence, and access to the private owners' circle — a yearly gathering of the ten holders.</p>
+        <div style="margin-top:40px;display:flex;gap:16px;flex-wrap:wrap">
+          <a href="#contact" class="btn btn-primary">Request the Investment Deck</a>
+          <a href="#contact" class="btn btn-ghost">Book a Private Tour</a>
+        </div>
+      </div>
+
+      <div class="invest-card reveal">
+        <div class="eyebrow">Accepted Currencies</div>
+        <h3 style="font-family:'Fraunces',serif;font-weight:300;font-size:32px;margin-top:8px">Pay your way.</h3>
+        <div class="pay-list">
+          <div class="pay">
+            <div class="pay-l">
+              <div class="pay-ico btc">₿</div>
+              <div><div class="pay-name">Bitcoin</div><div class="pay-sub">BTC · On-chain settlement</div></div>
+            </div>
+            <div class="pay-r">✓ Accepted</div>
+          </div>
+          <div class="pay">
+            <div class="pay-l">
+              <div class="pay-ico eth">Ξ</div>
+              <div><div class="pay-name">Ethereum</div><div class="pay-sub">ETH · ERC-20 / L2 supported</div></div>
+            </div>
+            <div class="pay-r">✓ Accepted</div>
+          </div>
+          <div class="pay">
+            <div class="pay-l">
+              <div class="pay-ico usdt">$</div>
+              <div><div class="pay-name">USDT / USDC</div><div class="pay-sub">Stablecoin · Preferred for escrow</div></div>
+            </div>
+            <div class="pay-r">✓ Accepted</div>
+          </div>
+          <div class="pay">
+            <div class="pay-l">
+              <div class="pay-ico fiat">€</div>
+              <div><div class="pay-name">Fiat (AED · USD · EUR)</div><div class="pay-sub">Bank wire · SWIFT</div></div>
+            </div>
+            <div class="pay-r">✓ Accepted</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section>
+  <div class="container">
+    <div class="units-header">
+      <div class="reveal">
+        <span class="eyebrow">· What Every Residence Includes</span>
+        <h2>The <em>standard</em><br/>is the ceiling<br/>of the industry.</h2>
+      </div>
+      <p class="lede reveal">Every one of the ten residences ships with the full Ahmed XM spec — nothing is an upgrade, because every detail is the baseline.</p>
+    </div>
+
+    <div class="feat-grid">
+      <div class="feat reveal"><div class="feat-ico">⬢</div><div class="feat-title">On-Chain Title Deed</div><p class="feat-desc">A permanent, verifiable NFT deed paired with a traditional registered title — provenance for a lifetime.</p></div>
+      <div class="feat reveal"><div class="feat-ico">⚿</div><div class="feat-title">Cold-Storage Vault Room</div><p class="feat-desc">A purpose-built hardware-wallet safe room in every residence. Faraday-lined, biometric-sealed.</p></div>
+      <div class="feat reveal"><div class="feat-ico">◉</div><div class="feat-title">Smart-Home Automation</div><p class="feat-desc">Voice-enabled climate, lighting, and access control. Optional smart-contract leasing built-in.</p></div>
+      <div class="feat reveal"><div class="feat-ico">◈</div><div class="feat-title">Private Concierge</div><p class="feat-desc">24/7 multilingual concierge, on-chain and off-chain — from flight bookings to token swaps.</p></div>
+      <div class="feat reveal"><div class="feat-ico">◎</div><div class="feat-title">Owner's Circle Access</div><p class="feat-desc">Ten owners. One circle. A yearly summit and year-round access to a private Web3 network.</p></div>
+      <div class="feat reveal"><div class="feat-ico">✦</div><div class="feat-title">Finished in 12 Months</div><p class="feat-desc">Every residence is delivered turnkey — designer-curated, move-in ready within a year of reserving.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote">
+  <p class="quote-text reveal">"We didn't build ten homes.<br/>We minted <em>ten original</em> pieces of Web3 real estate — and priced them for the believers."</p>
+  <div class="quote-auth reveal">— Ahmed XM · Founder</div>
+</section>
+
+<!-- CTA -->
+<section id="contact" class="cta">
+  <div class="container">
+    <span class="eyebrow reveal">· Reserve a Residence</span>
+    <h2 class="reveal">Ten keys.<br/>Ten owners.<br/><em>Your move.</em></h2>
+    <p class="lede reveal" style="margin:0 auto;text-align:center">Leave your email and our concierge will hand-deliver the investment deck and the reservation path for your chosen residence.</p>
+    <form class="cta-form reveal" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Sent ✓'; this.querySelector('input').value='';">
+      <input type="email" placeholder="your@wallet-email.eth" required />
+      <button type="submit" class="btn btn-primary">Get the Deck →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-col foot-brand">
+        <div class="brand" style="margin-bottom:20px"><div class="brand-mark"></div><span>Ahmed XM <em style="font-style:italic;color:var(--gold)">Blockchain Estate</em></span></div>
+        <p>Ten bespoke residences. One visionary estate. Blockchain Estate is the next chapter of luxury real estate — built for the owners of the on-chain era.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Residences</h4>
+        <a href="#residences">Bitcoin Villa</a>
+        <a href="#residences">Ethereum Residence</a>
+        <a href="#residences">Solana Court</a>
+        <a href="#residences">+ 7 more</a>
+      </div>
+      <div class="foot-col">
+        <h4>Estate</h4>
+        <a href="#vision">Vision</a>
+        <a href="#invest">Investment</a>
+        <a href="#process">Ownership Path</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h4>Concierge</h4>
+        <p>concierge@ahmedxm.estate</p>
+        <p>+971 · on request</p>
+        <p>By appointment only</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Ahmed XM Blockchain Estate · All rights reserved</span>
+      <span>Crafted with AI · Deployed on Vercel</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Nav shrink
+  const nav = document.querySelector('.nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) { nav.style.padding='14px 48px'; }
+    else { nav.style.padding='22px 48px'; }
+  });
+</script>
+</body>
+</html>
